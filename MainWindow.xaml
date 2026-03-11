@@ -7,31 +7,78 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
         WindowState="Maximized">
-    <Grid>
-        <!-- navagacao -->
-        <Grid>
-            <!-- definindo linha -->
-            <Grid.RowDefinitions>
-                <RowDefinition Height="70"/>
-            </Grid.RowDefinitions>
+    <Grid Background="#1F1F1F">
 
-            <StackPanel Grid.Row="0">
-                
+        <!--
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top" Background="#1F1F1F" Height="80">
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="10,0">
+                        <TextBlock Text="Rolezin Desktop" FontSize="25" Foreground="White"/>
+                        <Border Background="#333333" CornerRadius="5" Margin="5,0" Padding="5,2">
+                            <TextBlock Text="Beta" FontSize="15" Foreground="White"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Grid.Column="2" Margin="10,0">
+                        <TextBox Name="txtPesquisa" Width="200" Height="30"/>
+                        <Button Content="Pesquisar" Width="90" Height="30" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Grid>
             </StackPanel>
 
-        </Grid>
+            <Grid>
+                <TextBlock Text="Welcome to Rolezin Desktop!" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </DockPanel>
+        -->
 
-        <!-- barra lateral-->
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+        <!--  Grid Layou
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/> 
+            <RowDefinition Height="*"/> 
+        </Grid.RowDefinitions>
 
-            <StackPanel Grid.Column="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        -->
+
+    
+        <DockPanel LastChildFill="True">
+            
+            <!-- header bar -->
+            <Grid DockPanel.Dock="Top" Height="80">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0" HorizontalAlignment="Left">
+                    <!-- logo -->
+                    <TextBlock Text="Rolezin Desktop" Foreground="#FFFFFF" FontSize="30" FontFamily="Century Gothic" FontWeight="DemiBold"/>
+                    <!-- tag beta -->
+                    <Border Background="#333333" CornerRadius="5" Margin="10,0" Width="50" Height="30">
+                        <TextBlock Text="Beta" FontSize="15" Foreground="White" TextAlignment="Center" TextWrapping="NoWrap" VerticalAlignment="Center"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <!-- search bar -->
+                    <TextBox Name="txtPesquisa" Width="300" Height="30"/>
+                    <!-- search button -->
+                    <Button Content="Pesquisar" Width="80" Height="30" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- sidebar -->
+            <Grid DockPanel.Dock="Left" Width="200">
                 
-            </StackPanel>
-
-        </Grid>
+            </Grid>
+             
+            <!-- main content-->
+            <Grid Margin="50">
+                
+            </Grid>
+        </DockPanel>
     </Grid>
 </Window>
