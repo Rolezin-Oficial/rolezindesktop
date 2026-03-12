@@ -62,7 +62,7 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
-                    
+
                     <StackPanel.Resources>
                         <Style TargetType="Button">
                             <Setter Property="BorderThickness" Value="0"/>
@@ -115,7 +115,7 @@
                             <Setter Property="BorderBrush" Value="#333333"/>
                             <Setter Property="Cursor" Value="Hand"/>
                             <Setter Property="FontWeight" Value="Thin"/>
-                            
+
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="Button">
@@ -125,7 +125,7 @@
                                     </ControlTemplate>
                                 </Setter.Value>
                             </Setter>
-                            
+
                             <Style.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="Background" Value="#FFA500"/>
@@ -151,9 +151,11 @@
                     <Button Content="Cometário" Click="BtnCometario_Click"/>
                 </StackPanel>
             </Grid>
-             
+
             <!-- main content-->
             <Grid Background="#333333">
+                <TextBlock Text="Olá, Julia. &#10;Bem-vindo(a) ao Rolezin Desktop!" FontSize="24" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Century Gothic" TextAlignment="Center"/>
+                
                 <ContentControl x:Name="MainContent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="50"/>
             </Grid>
         </DockPanel>

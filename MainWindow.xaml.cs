@@ -12,9 +12,6 @@ using System.Windows.Shapes;
 
 namespace rolezindesktop
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
@@ -58,7 +55,5 @@ namespace rolezindesktop
         {
             MainContent.Content = new ComentarioView();
         }
-
-        
     }
 }

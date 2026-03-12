@@ -6,7 +6,13 @@
              xmlns:local="clr-namespace:rolezindesktop.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
+    <Grid Background="#1F1F1F">
+        <TextBlock Text="Home" Foreground="#FFFFFF" FontSize="30" FontFamily="Century Gothic" FontWeight="Bold"/>
+        
+        <StackPanel Orientation="Horizontal">
             
+            
+        </StackPanel>
+
     </Grid>
 </UserControl>
