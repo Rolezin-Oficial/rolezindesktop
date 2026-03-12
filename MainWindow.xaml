@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
         WindowState="Maximized">
-    <Grid Background="#1F1F1F">
+    <Grid>
 
         <!--
         <DockPanel LastChildFill="True">
@@ -48,35 +48,108 @@
         </Grid.ColumnDefinitions>
         -->
 
-    
+
         <DockPanel LastChildFill="True">
-            
             <!-- header bar -->
-            <Grid DockPanel.Dock="Top" Height="80">
+            <Grid DockPanel.Dock="Top" Height="80" Background="#1F1F1F">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0" HorizontalAlignment="Left">
                     <!-- logo -->
                     <TextBlock Text="Rolezin Desktop" Foreground="#FFFFFF" FontSize="30" FontFamily="Century Gothic" FontWeight="DemiBold"/>
                     <!-- tag beta -->
                     <Border Background="#333333" CornerRadius="5" Margin="10,0" Width="50" Height="30">
-                        <TextBlock Text="Beta" FontSize="15" Foreground="White" TextAlignment="Center" TextWrapping="NoWrap" VerticalAlignment="Center"/>
+                        <TextBlock Text="Beta" FontSize="15" Foreground="White" TextAlignment="Center" TextWrapping="NoWrap" VerticalAlignment="Center" FontFamily="Segoe UI Historic"/>
                     </Border>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
-                    <!-- search bar -->
-                    <TextBox Name="txtPesquisa" Width="300" Height="30"/>
-                    <!-- search button -->
-                    <Button Content="Pesquisar" Width="80" Height="30" Margin="5,0,0,0"/>
+                    
+                    <StackPanel.Resources>
+                        <Style TargetType="Button">
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="BorderBrush" Value="#444444"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="4"  CornerRadius="5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFA500"/>
+                                    <Setter Property="BorderBrush" Value="#FFA500"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <!-- Search container -->
+                    <Border Background="#444444" CornerRadius="6" Height="35" Width="350" VerticalAlignment="Center">
+
+                        <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Foreground="#FFFFFF" Padding="10,0" FontSize="14" VerticalContentAlignment="Center"/>
+                    </Border>
+
+                    <!-- Search button -->
+                    <Button Content="Pesquisar" Width="90" Height="35" Margin="8,0,0,0" Background="#1F1F1F" Foreground="#FFFFFF" BorderThickness="0" FontWeight="Bold" Cursor="Hand" FontFamily="Segoe UI Historic"/>
                 </StackPanel>
+
+                <StackPanel Height="5" Background="#FFA500" VerticalAlignment="Bottom"/>
             </Grid>
 
             <!-- sidebar -->
-            <Grid DockPanel.Dock="Left" Width="200">
-                
+            <Grid DockPanel.Dock="Left" Width="250" Background="#1F1F1F">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Top" Margin="20" >
+                    <StackPanel.Resources>
+                        <!-- estilo dos botoes -->
+                        <Style TargetType="Button">
+                            <Setter Property="Margin" Value="0,15,0,0"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="FontSize" Value="15"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                            <Setter Property="FontFamily" Value="Segoe UI Historic"/>
+                            <Setter Property="Background" Value="#333333"/>
+                            <Setter Property="BorderBrush" Value="#333333"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="FontWeight" Value="Thin"/>
+                            
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFA500"/>
+                                    <Setter Property="BorderBrush" Value="#FFA500"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <!-- home button -->
+                    <Button Content="Home"/>
+                    <!-- users button -->
+                    <Button Content="Usuarios"/>
+                    <!-- posts button -->
+                    <Button Content="Publicações"/>
+                    <!-- local button -->
+                    <Button Content="Locais"/>
+                    <!-- denuncia button -->
+                    <Button Content="Denúncias"/>
+                </StackPanel>
             </Grid>
              
             <!-- main content-->
-            <Grid Margin="50">
+            <Grid Background="#333333">
                 
             </Grid>
         </DockPanel>
