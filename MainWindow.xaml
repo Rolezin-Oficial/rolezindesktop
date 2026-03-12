@@ -87,13 +87,13 @@
                         </Style>
                     </StackPanel.Resources>
 
-                    <!-- Search container -->
+                    <!-- search container -->
                     <Border Background="#444444" CornerRadius="6" Height="35" Width="350" VerticalAlignment="Center">
 
                         <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Foreground="#FFFFFF" Padding="10,0" FontSize="14" VerticalContentAlignment="Center"/>
                     </Border>
 
-                    <!-- Search button -->
+                    <!-- search button -->
                     <Button Content="Pesquisar" Width="90" Height="35" Margin="8,0,0,0" Background="#1F1F1F" Foreground="#FFFFFF" BorderThickness="0" FontWeight="Bold" Cursor="Hand" FontFamily="Segoe UI Historic"/>
                 </StackPanel>
 
@@ -136,21 +136,25 @@
                     </StackPanel.Resources>
 
                     <!-- home button -->
-                    <Button Content="Home"/>
+                    <Button Content="Home" Click="BtnHome_Click"/>
                     <!-- users button -->
-                    <Button Content="Usuarios"/>
+                    <Button Content="Usuarios" Click="BtnUsuario_Click"/>
                     <!-- posts button -->
-                    <Button Content="Publicações"/>
+                    <Button Content="Publicações" Click="BtnPublicacao_Click"/>
                     <!-- local button -->
-                    <Button Content="Locais"/>
+                    <Button Content="Locais" Click="BtnLocal_Click"/>
                     <!-- denuncia button -->
-                    <Button Content="Denúncias"/>
+                    <Button Content="Denúncias" Click="BtnDenuncia_Click"/>
+                    <!-- eventos button -->
+                    <Button Content="Eventos" Click="BtnEvento_Click"/>
+                    <!-- comentarios button -->
+                    <Button Content="Cometário" Click="BtnCometario_Click"/>
                 </StackPanel>
             </Grid>
              
             <!-- main content-->
             <Grid Background="#333333">
-                
+                <ContentControl x:Name="MainContent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="50"/>
             </Grid>
         </DockPanel>
     </Grid>
