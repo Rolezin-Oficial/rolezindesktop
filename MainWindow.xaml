@@ -9,7 +9,7 @@
         WindowState="Maximized">
     <Grid>
 
-        <!--
+        <!-- DockPanel
         <DockPanel LastChildFill="True">
             <StackPanel DockPanel.Dock="Top" Background="#1F1F1F" Height="80">
                 <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center">
@@ -35,8 +35,7 @@
             </Grid>
         </DockPanel>
         -->
-
-        <!--  Grid Layou
+        <!-- Grid Layou
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/> 
             <RowDefinition Height="*"/> 
@@ -47,7 +46,6 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         -->
-
 
         <DockPanel LastChildFill="True">
             <!-- header bar -->
@@ -62,16 +60,19 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
-
+                    <!-- estilo dos botoes -->
                     <StackPanel.Resources>
                         <Style TargetType="Button">
                             <Setter Property="BorderThickness" Value="0"/>
                             <Setter Property="Cursor" Value="Hand"/>
                             <Setter Property="BorderBrush" Value="#444444"/>
+                            <Setter Property="FontFamily" Value="Segoe UI Historic"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+
                             <Setter Property="Template">
                                 <Setter.Value>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="4"  CornerRadius="5">
+                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" CornerRadius="5">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
@@ -80,7 +81,7 @@
 
                             <Style.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="#FFA500"/>
+                                    <Setter Property="Foreground" Value="#FFA500"/>
                                     <Setter Property="BorderBrush" Value="#FFA500"/>
                                 </Trigger>
                             </Style.Triggers>
@@ -90,11 +91,11 @@
                     <!-- search container -->
                     <Border Background="#444444" CornerRadius="6" Height="35" Width="350" VerticalAlignment="Center">
 
-                        <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Foreground="#FFFFFF" Padding="10,0" FontSize="14" VerticalContentAlignment="Center"/>
+                        <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Padding="10,0" FontSize="14" VerticalContentAlignment="Center"/>
                     </Border>
 
                     <!-- search button -->
-                    <Button Content="Pesquisar" Width="90" Height="35" Margin="8,0,0,0" Background="#1F1F1F" Foreground="#FFFFFF" BorderThickness="0" FontWeight="Bold" Cursor="Hand" FontFamily="Segoe UI Historic"/>
+                    <Button Content="Pesquisar" Width="90" Height="35" Margin="8,0,0,0" Background="#1F1F1F"/>
                 </StackPanel>
 
                 <StackPanel Height="5" Background="#FFA500" VerticalAlignment="Bottom"/>
@@ -148,7 +149,7 @@
                     <!-- eventos button -->
                     <Button Content="Eventos" Click="BtnEvento_Click"/>
                     <!-- comentarios button -->
-                    <Button Content="Cometário" Click="BtnCometario_Click"/>
+                    <Button Content="Cometários" Click="BtnCometario_Click"/>
                 </StackPanel>
             </Grid>
 
