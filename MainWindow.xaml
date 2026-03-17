@@ -8,30 +8,157 @@
         Title="MainWindow" Height="450" Width="800"
         WindowState="Maximized">
     <Grid>
-        <!-- navagacao -->
-        <Grid>
-            <!-- definindo linha -->
-            <Grid.RowDefinitions>
-                <RowDefinition Height="70"/>
-            </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0">
-                
+        <!-- DockPanel
+        <DockPanel LastChildFill="True">
+            <StackPanel DockPanel.Dock="Top" Background="#1F1F1F" Height="80">
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Grid.Column="0" VerticalAlignment="Center" Margin="10,0">
+                        <TextBlock Text="Rolezin Desktop" FontSize="25" Foreground="White"/>
+                        <Border Background="#333333" CornerRadius="5" Margin="5,0" Padding="5,2">
+                            <TextBlock Text="Beta" FontSize="15" Foreground="White"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Grid.Column="2" Margin="10,0">
+                        <TextBox Name="txtPesquisa" Width="200" Height="30"/>
+                        <Button Content="Pesquisar" Width="90" Height="30" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Grid>
             </StackPanel>
 
-        </Grid>
+            <Grid>
+                <TextBlock Text="Welcome to Rolezin Desktop!" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+        </DockPanel>
+        -->
+        <!-- Grid Layou
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/> 
+            <RowDefinition Height="*"/> 
+        </Grid.RowDefinitions>
 
-        <!-- barra lateral-->
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="150"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        -->
 
-            <StackPanel Grid.Column="0">
+        <DockPanel LastChildFill="True">
+            <!-- header bar -->
+            <Grid DockPanel.Dock="Top" Height="80" Background="#1F1F1F">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0" HorizontalAlignment="Left">
+                    <!-- logo -->
+                    <TextBlock Text="Rolezin Desktop" Foreground="#FFFFFF" FontSize="30" FontFamily="Century Gothic" FontWeight="DemiBold"/>
+                    <!-- tag beta -->
+                    <Border Background="#333333" CornerRadius="5" Margin="10,0" Width="50" Height="30">
+                        <TextBlock Text="Beta" FontSize="15" Foreground="White" TextAlignment="Center" TextWrapping="NoWrap" VerticalAlignment="Center" FontFamily="Segoe UI Historic"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <!-- estilo dos botoes -->
+                    <StackPanel.Resources>
+                        <Style TargetType="Button">
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="BorderBrush" Value="#444444"/>
+                            <Setter Property="FontFamily" Value="Segoe UI Historic"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" CornerRadius="5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Foreground" Value="#FFA500"/>
+                                    <Setter Property="BorderBrush" Value="#FFA500"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <!-- search container -->
+                    <Border Background="#444444" CornerRadius="6" Height="35" Width="350" VerticalAlignment="Center">
+
+                        <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Padding="10,0" FontSize="14" VerticalContentAlignment="Center"/>
+                    </Border>
+
+                    <!-- search button -->
+                    <Button Content="Pesquisar" Width="90" Height="35" Margin="8,0,0,0" Background="#1F1F1F"/>
+                </StackPanel>
+
+                <StackPanel Height="5" Background="#FFA500" VerticalAlignment="Bottom"/>
+            </Grid>
+
+            <!-- sidebar -->
+            <Grid DockPanel.Dock="Left" Width="250" Background="#1F1F1F">
+                <StackPanel Orientation="Vertical" VerticalAlignment="Top" Margin="20" >
+                    <StackPanel.Resources>
+                        <Style TargetType="RadioButton">
+                            <Setter Property="Margin" Value="0,15,0,0"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="FontSize" Value="15"/>
+                            <Setter Property="Foreground" Value="#FFFFFF"/>
+                            <Setter Property="Background" Value="#333333"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="RadioButton">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#444444"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="Background" Value="#FFA500"/>
+                                    <Setter Property="Foreground" Value="#000000"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <!-- home button -->
+                    <RadioButton Content="Home" GroupName="MenuPrincipal" Click="BtnHome_Click"/>
+                    <!-- users button -->
+                    <RadioButton Content="Usuarios" GroupName="MenuPrincipal" Click="BtnUsuario_Click"/>
+                    <!-- posts button -->
+                    <RadioButton Content="Publicações" GroupName="MenuPrincipal" Click="BtnPublicacao_Click"/>
+                    <!-- local button -->
+                    <RadioButton Content="Locais" GroupName="MenuPrincipal" Click="BtnLocal_Click"/>
+                    <!-- denuncia button -->
+                    <RadioButton Content="Denúncias" GroupName="MenuPrincipal" Click="BtnDenuncia_Click"/>
+                    <!-- eventos button -->
+                    <RadioButton Content="Eventos" GroupName="MenuPrincipal" Click="BtnEvento_Click"/>
+                    <!-- comentarios button -->
+                    <RadioButton Content="Cometários" GroupName="MenuPrincipal" Click="BtnCometario_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- main content-->
+            <Grid Background="#333333">
+                <TextBlock Text="Olá, Julia. &#10;Bem-vindo(a) ao Rolezin Desktop!" FontSize="24" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Century Gothic" TextAlignment="Center"/>
                 
-            </StackPanel>
-
-        </Grid>
+                <ContentControl x:Name="MainContent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="50"/>
+            </Grid>
+        </DockPanel>
     </Grid>
 </Window>
