@@ -105,22 +105,19 @@
             <Grid DockPanel.Dock="Left" Width="250" Background="#1F1F1F">
                 <StackPanel Orientation="Vertical" VerticalAlignment="Top" Margin="20" >
                     <StackPanel.Resources>
-                        <!-- estilo dos botoes -->
-                        <Style TargetType="Button">
+                        <Style TargetType="RadioButton">
                             <Setter Property="Margin" Value="0,15,0,0"/>
                             <Setter Property="Height" Value="50"/>
                             <Setter Property="FontSize" Value="15"/>
                             <Setter Property="Foreground" Value="#FFFFFF"/>
-                            <Setter Property="FontFamily" Value="Segoe UI Historic"/>
                             <Setter Property="Background" Value="#333333"/>
-                            <Setter Property="BorderBrush" Value="#333333"/>
                             <Setter Property="Cursor" Value="Hand"/>
-                            <Setter Property="FontWeight" Value="Thin"/>
+                            <Setter Property="BorderThickness" Value="0"/>
 
                             <Setter Property="Template">
                                 <Setter.Value>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5">
+                                    <ControlTemplate TargetType="RadioButton">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="5">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
                                     </ControlTemplate>
@@ -129,27 +126,30 @@
 
                             <Style.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#444444"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
                                     <Setter Property="Background" Value="#FFA500"/>
-                                    <Setter Property="BorderBrush" Value="#FFA500"/>
+                                    <Setter Property="Foreground" Value="#000000"/>
                                 </Trigger>
                             </Style.Triggers>
                         </Style>
                     </StackPanel.Resources>
 
                     <!-- home button -->
-                    <Button Content="Home" Click="BtnHome_Click"/>
+                    <RadioButton Content="Home" GroupName="MenuPrincipal" Click="BtnHome_Click"/>
                     <!-- users button -->
-                    <Button Content="Usuarios" Click="BtnUsuario_Click"/>
+                    <RadioButton Content="Usuarios" GroupName="MenuPrincipal" Click="BtnUsuario_Click"/>
                     <!-- posts button -->
-                    <Button Content="Publicações" Click="BtnPublicacao_Click"/>
+                    <RadioButton Content="Publicações" GroupName="MenuPrincipal" Click="BtnPublicacao_Click"/>
                     <!-- local button -->
-                    <Button Content="Locais" Click="BtnLocal_Click"/>
+                    <RadioButton Content="Locais" GroupName="MenuPrincipal" Click="BtnLocal_Click"/>
                     <!-- denuncia button -->
-                    <Button Content="Denúncias" Click="BtnDenuncia_Click"/>
+                    <RadioButton Content="Denúncias" GroupName="MenuPrincipal" Click="BtnDenuncia_Click"/>
                     <!-- eventos button -->
-                    <Button Content="Eventos" Click="BtnEvento_Click"/>
+                    <RadioButton Content="Eventos" GroupName="MenuPrincipal" Click="BtnEvento_Click"/>
                     <!-- comentarios button -->
-                    <Button Content="Cometários" Click="BtnCometario_Click"/>
+                    <RadioButton Content="Cometários" GroupName="MenuPrincipal" Click="BtnCometario_Click"/>
                 </StackPanel>
             </Grid>
 
