@@ -17,6 +17,8 @@ namespace rolezindesktop.Views
         public LoginWindow()
         {
             InitializeComponent();
+
+            txtEmail.Focus();
         }
 
         private async void BtnEntrar_Click(object sender, RoutedEventArgs e)
@@ -64,7 +66,7 @@ namespace rolezindesktop.Views
                     MostrarErro("E-mail ou senha incorretos.");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 MostrarErro("Erro ao conectar com o servidor.");
             }

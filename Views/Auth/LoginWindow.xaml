@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:rolezindesktop.Views"
         mc:Ignorable="d"
         Title="LoginWindow" Height="550" Width="800"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        FocusManager.FocusedElement="{Binding ElementName=txtEmail}">
     <Grid Background="#1E1E1E">
         <Grid.RowDefinitions>
             <RowDefinition Height="140"/>
@@ -26,17 +27,15 @@
 
                 <TextBlock Text="EMAIL" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,5"/>
                 <Border CornerRadius="5" Background="#2F2F2F" BorderBrush="#333333" BorderThickness="1" Margin="0,0,0,15">
-                    <TextBox x:Name="txtEmail" Height="35" Background="Transparent" BorderThickness="0" Foreground="White" 
-                         VerticalContentAlignment="Center" Padding="10,0" FontSize="14"/>
+                    <TextBox x:Name="txtEmail" Height="35" Background="Transparent" BorderThickness="0" Foreground="#FFFFFF" VerticalContentAlignment="Center" Padding="10,0" FontSize="14" CaretBrush="#FFFFFF" TabIndex="1"/>
                 </Border>
 
                 <TextBlock Text="SENHA" FontSize="11" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,0,0,5"/>
                 <Border CornerRadius="5" Background="#2F2F2F" BorderBrush="#333333" BorderThickness="1" Margin="0,0,0,20">
-                    <PasswordBox x:Name="txtSenha" Height="35" Background="Transparent" BorderThickness="0" Foreground="White" 
-                             VerticalContentAlignment="Center" Padding="10,0" FontSize="14"/>
+                    <PasswordBox x:Name="txtSenha" Height="35" Background="Transparent" BorderThickness="0" Foreground="#FFFFFF" VerticalContentAlignment="Center" Padding="10,0" FontSize="14" CaretBrush="#FFFFFF" TabIndex="2"/>
                 </Border>
 
-                <Button x:Name="btnEntrar" Click="BtnEntrar_Click" Cursor="Hand" Height="40" Width="150" Foreground="White" FontWeight="Bold" FontSize="16" BorderThickness="0">
+                <Button x:Name="btnEntrar" Click="BtnEntrar_Click" Cursor="Hand" Height="40" Width="150" Foreground="#FFFFFF" FontWeight="Bold" FontSize="16" BorderThickness="0" IsDefault="True" TabIndex="3">
                     <Button.Style>
                         <Style TargetType="Button">
                             <Setter Property="Background" Value="#1E1E1E"/>
@@ -81,8 +80,8 @@
                 <StackPanel Margin="0,20,0,0" HorizontalAlignment="Center">
 
                     <TextBlock Margin="0,5" HorizontalAlignment="Center">
-                        <Hyperlink x:Name="linkEsqueciSenha" Click="LinkEsqueciSenha_Click" Foreground="#AAAAAA" TextDecorations="None">
-                            Esqueci minha senha
+                        <!-- x:Name="linkEsqueciSenha" Click="LinkEsqueciSenha_Click" -->
+                        <Hyperlink Foreground="#AAAAAA" TextDecorations="None"> Esqueci minha senha
                             <Hyperlink.Style>
                                 <Style TargetType="Hyperlink">
                                     <Style.Triggers>
