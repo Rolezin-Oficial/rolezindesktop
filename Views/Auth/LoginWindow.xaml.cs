@@ -9,7 +9,7 @@ namespace rolezindesktop.Views
     public partial class LoginWindow : Window
     {
         // Instância única do HttpClient (boa prática)
-        private static readonly HttpClient _httpClient = new HttpClient
+        private static readonly HttpClient _httpClient = new()
         {
             BaseAddress = new Uri("https://localhost:7086/")
         };
@@ -53,7 +53,7 @@ namespace rolezindesktop.Views
                         // SUCESSO! Salva o token e muda de tela
                         Application.Current.Properties["TokenJWT"] = result.Token;
 
-                        MainWindow main = new MainWindow();
+                        MainWindow main = new();
                         main.Show();
                         this.Close();
                     }
@@ -79,11 +79,6 @@ namespace rolezindesktop.Views
             txtStatus.Text = mensagem;
             txtStatus.Foreground = Brushes.Red;
             btnEntrar.IsEnabled = true;
-        }
-
-        private void LinkEsqueciSenha_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Em breve: Tela de recuperação de senha.");
         }
     }
 }

@@ -13,7 +13,7 @@ namespace rolezindesktop
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             // Instancia a sua janela de Login
-            LoginWindow loginWindow = new LoginWindow();
+            LoginWindow loginWindow = new ();
 
             // Exibe a janela de login
             loginWindow.Show();

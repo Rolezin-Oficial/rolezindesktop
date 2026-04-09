@@ -91,7 +91,7 @@
                     <!-- search container -->
                     <Border Background="#444444" CornerRadius="6" Height="35" Width="350" VerticalAlignment="Center">
 
-                        <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Padding="10,0" FontSize="14" VerticalContentAlignment="Center"/>
+                        <TextBox Name="txtPesquisa" BorderThickness="0" Background="Transparent" Padding="10,0" FontSize="14" Foreground="#FFFFFF" VerticalContentAlignment="Center"/>
                     </Border>
 
                     <!-- search button -->

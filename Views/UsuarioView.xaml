@@ -16,7 +16,7 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <TextBlock Grid.Row="0" Text="Usuário" Foreground="#FFFFFF" FontSize="30" FontFamily="Century Gothic" FontWeight="Bold" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="0" Text="Usuários" Foreground="#FFFFFF" FontSize="30" FontFamily="Century Gothic" FontWeight="Bold" VerticalAlignment="Center"/>
 
         <!-- search container -->
         <StackPanel Orientation="Horizontal" Grid.Row="1">
