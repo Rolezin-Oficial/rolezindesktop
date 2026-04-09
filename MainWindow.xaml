@@ -155,8 +155,8 @@
 
             <!-- main content-->
             <Grid Background="#333333">
-                <TextBlock Text="Olá, Julia. &#10;Bem-vindo(a) ao Rolezin Desktop!" FontSize="24" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Century Gothic" TextAlignment="Center"/>
-                
+                <TextBlock x:Name="txtBoasVindas" FontSize="24" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Century Gothic" TextAlignment="Center"/>
+
                 <ContentControl x:Name="MainContent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="50"/>
             </Grid>
         </DockPanel>
