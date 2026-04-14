@@ -52,7 +52,7 @@ namespace rolezindesktop
 
                     if (!string.IsNullOrEmpty(nickname))
                     {
-                        txtBoasVindas.Text = $"Olá, @{nickname}.\nBem-vindo(a) ao Rolezin Desktop!";
+                        txtBoasVindas.Text = $"Olá, adm {nickname}. Seja bem-vindo(a)!\nO que vamos fazer hoje?";
                         return true;
                     }
                 }

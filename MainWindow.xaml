@@ -8,7 +8,6 @@
         Title="MainWindow" Height="450" Width="800"
         WindowState="Maximized">
     <Grid>
-
         <!-- DockPanel
         <DockPanel LastChildFill="True">
             <StackPanel DockPanel.Dock="Top" Background="#1F1F1F" Height="80">
@@ -35,7 +34,8 @@
             </Grid>
         </DockPanel>
         -->
-        <!-- Grid Layou
+  
+        <!-- Grid Layout
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/> 
             <RowDefinition Height="*"/> 

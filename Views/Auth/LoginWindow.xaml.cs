@@ -1,5 +1,6 @@
 ﻿using System.Net.Http;
 using System.Net.Http.Json;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Media;
 using rolezindesktop.Models;
@@ -74,6 +75,16 @@ namespace rolezindesktop.Views
             {
                 btnEntrar.IsEnabled = true;
             }
+        }
+
+        private void LinkSolicitacao_Click (object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Funcionalidade de solicitação de acesso ainda não implementada.");
+        }
+
+        private void LinkEsqueciSenha_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Funcionalidade de recuperação de senha ainda não implementada.");
         }
 
         private void MostrarErro(string mensagem)
