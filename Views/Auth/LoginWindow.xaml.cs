@@ -12,7 +12,7 @@ namespace rolezindesktop.Views
         // Instância única do HttpClient (boa prática)
         private static readonly HttpClient _httpClient = new()
         {
-            BaseAddress = new Uri("https://localhost:7086/")
+            BaseAddress = new Uri("http://localhost:5209/")
         };
 
         public LoginWindow()

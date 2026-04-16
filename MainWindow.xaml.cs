@@ -75,8 +75,8 @@ namespace rolezindesktop
             this.Close();
         }
 
-    /* botoes da sidebar */
-    private void BtnHome_Click(object sender, RoutedEventArgs e)
+        /* botoes da sidebar */
+        private void BtnHome_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Content = new HomeView();
         }

@@ -1,11 +1,12 @@
-﻿<UserControl x:Class="rolezindesktop.Views.UsuarioView"
+<UserControl x:Class="rolezindesktop.Views.UsuarioView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:rolezindesktop.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             Loaded="UserControl_Loaded">
     <Grid Background="#333333">
 
         <Grid.RowDefinitions>
@@ -59,13 +60,23 @@
             </Border>
 
             <!-- search button-->
-            <Button Content="Pesquisar"/>
+            <Button Content="Pesquisar" Click="BtnPesquisar_Click"/>
 
             <!-- search all button -->
-            <Button Content="Todos"/>
+            <Button Content="Todos" Click="BtnTodos_Click"/>
         </StackPanel>
 
-        <!-- ?? -->
+        <!-- Resultado -->
         <TextBlock Grid.Row="2" Text="Resultado: " Foreground="#EFEFEF" FontSize="15" VerticalAlignment="Center"/>
+        
+        <DataGrid x:Name="dgUsuarios" Grid.Row="3">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Apelido" Binding="{Binding Nickname}" Width="150" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Biografia" Binding="{Binding Biografia}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Plano" Binding="{Binding NomePlano}" Width="100" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </UserControl>

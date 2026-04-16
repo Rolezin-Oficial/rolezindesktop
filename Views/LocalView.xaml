@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="rolezindesktop.Views.LocalView"
+<UserControl x:Class="rolezindesktop.Views.LocalView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -59,13 +59,23 @@
             </Border>
 
             <!-- search button-->
-            <Button Content="Pesquisar"/>
+            <Button Content="Pesquisar" Click="BtnPesquisar_Click"/>
 
             <!-- search all button -->
-            <Button Content="Todos"/>
+            <Button Content="Todos" Click="BtnTodos_Click"/>
         </StackPanel>
 
-        <!-- ?? -->
+        <!-- Resultado -->
         <TextBlock Grid.Row="2" Text="Resultado: " Foreground="#EFEFEF" FontSize="15" VerticalAlignment="Center"/>
+        
+        <DataGrid x:Name="dgLocais" Grid.Row="3">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Nome do Local" Binding="{Binding NomeLocal}" Width="150" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Endereço" Binding="{Binding Endereco}" Width="*" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Categoria" Binding="{Binding Categoria}" Width="100" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Avaliação" Binding="{Binding Avaliacao}" Width="80" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </UserControl>
